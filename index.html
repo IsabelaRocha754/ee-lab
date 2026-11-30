@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Electrical Gadget</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/main.js" defer></script>
+  </head>
+
+  <body>
+    <header class="site-header">
+        <a href="./" class="logo">EE Lab</a>
+
+        <nav class="site-nav">
+            <a href="topics/communications/">Communications</a>
+            <a href="topics/circuits/">Circuits</a>
+        </nav>
+
+        <button id="theme-toggle">theme</button>
+    </header>
+
+    <main>
+        <section class="hero">
+            <h1>Interactive Electrical Engineering</h1>
+            <p>
+                Guides I build while studying. Each page explains a topic and lets you play with it: move the sliders, change the values and see what happens.
+            </p>
+        </section>
+
+        <section class="subject">
+            <h2><a href="topics/communications/">Communications</a></h2>
+
+            <div class="card-grid">
+                <a class="card" href="topics/communications/am-modulation/">
+                    <h3>AM Modulation</h3>
+                    <p>Carrier, message and modulation index. See overmodulation happen.</p>
+                </a>
+
+                <a class="card" href="topics/communications/fm-modulation/">
+                    <h3>FM Modulation</h3>
+                    <p>Frequency deviation and the modulated signal in time.</p>
+                </a>
+            </div>
+        </section>
+
+        <section class="subject">
+            <h2><a href="topics/circuits/">Circuits</a></h2>
+
+            <div class="card-grid">
+                <a class="card" href="topics/circuits/resistor-calculator/">
+                    <h3>Resistor Color Code</h3>
+                    <p>Pick the bands, get the value and tolerance.</p>
+                </a>
+
+                <a class="card" href="topics/circuits/nodal-analysis/">
+                    <h3>Nodal Analysis</h3>
+                    <p>Step-by-step method for solving circuits with KCL.</p>
+                </a>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <p>
+            Made by Isabela Rocha
+            <a href="https://github.com/IsabelaRocha754">Github</a>
+        </p>
+    </footer>
+  </body>
+</html>
