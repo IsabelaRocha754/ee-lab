@@ -3,14 +3,16 @@
   <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta http-equiv="X-UA-Compatible" content="ie=edge">
     <title>EE Lab - Circuit Theorems</title>
     <link rel="stylesheet" href="../../../css/style.css">
-    <script src="../../../js/main.js"></script>
+    <script type="module" src="../../../js/main.js"></script>
+    <script type="module" src="theorems.js"></script>
+    <script type="module" src="superposition-anim.js"></script>
+    <script type="module" src="superposition.js"></script>
   </head>
   <body>
     <header class="site-header">
-        <a href="../../" class="logo">EE Lab</a>
+        <a href="../../../" class="logo">EE Lab</a>
         <nav class="site-nav">
             <a href="../../communications/">Communications</a>
             <a href="../">Circuits</a>
@@ -38,14 +40,70 @@
         <section id="superposition">
             <h2>Superposition</h2>
 
-            <p>Definition: The tension (or current) in an element in a linear circuit is the algebric sum of the tensions (or currents) in that element in virtue of the isolated acting of each of the independent fonts.</p>
+            <p><strong>Definition:</strong> In a linear circuit, the voltage across (or current through) an element is the algebraic sum of the voltages (or currents) produced by each independent source acting alone.</p>
 
-            <ol class="Step-by-step">
-                Step-by-step
-                <li>Deactivate all of the independent fonts except for one. Find the result in virtue of this one font using one of the method of analysis.</li>
-                <li>Repeat the first step for each one of the independent fonts.</li>
-                <li>Find the total contribution by adding all of the individual contributions.</li>
+            <h3>Step-by-step</h3>
+            <ol class="steps">
+                <li data-mode="V1" data-highlight="V2">Turn off all independent sources except one (voltage sources → short circuit, current sources → open circuit). Find the response due to that source using any analysis method.</li>
+                <li data-mode="V2" data-highlight="V1">Repeat step 1 for each of the other independent sources.</li>
+                <li data-mode="both" data-highlight="R3" data-select="R3">Add all the individual contributions to get the total response.</li>
             </ol>
+
+            <div class="widget" id="superposition-explorer">
+                <h3>Circuit explorer</h3>
+                <p class="hint">Click a step above, a button, or any component of the circuit.</p>
+                <div class="button-row">
+                    <button data-mode="both">Both</button>
+                    <button data-mode="V1">V1 alone</button>
+                    <button data-mode="V2">V2 alone</button>
+                </div>
+                <svg viewBox="-40 0 680 265" role="img" aria-label="Interactive superposition circuit"></svg>
+                <div class="part-info"></div>
+            </div>
+
+            <div class="widget anim" id="superposition-anim">
+                <svg viewBox="-40 0 680 265" role="img" aria-label="Animated circuit showing superposition"></svg>
+                <p class="anim-caption" aria-live="polite"></p>
+                <div class="anim-controls">
+                    <button data-step="0">Both</button>
+                    <button data-step="1">V1 alone</button>
+                    <button data-step="2">V2 alone</button>
+                    <button data-step="3">Sum</button>
+                    <button class="anim-play">❚❚ Pause</button>
+                </div>
+            </div>
+
+            <div class="widget" id="superposition-widget">
+                <div class="controls">
+                    <label>V1 = <span id="v1-value"></span> V
+                        <input type="range" id="v1" min="0" max="24" step="1" value="12">
+                    </label>
+                    <label>V2 = <span id="v2-value"></span> V
+                        <input type="range" id="v2" min="0" max="24" step="1" value="6">
+                    </label>
+                    <label>R1 = <span id="r1-value"></span> Ω
+                        <input type="range" id="r1" min="1" max="20" step="1" value="4">
+                    </label>
+                    <label>R2 = <span id="r2-value"></span> Ω
+                        <input type="range" id="r2" min="1" max="20" step="1" value="2">
+                    </label>
+                    <label>R3 = <span id="r3-value"></span> Ω
+                        <input type="range" id="r3" min="1" max="20" step="1" value="4">
+                    </label>
+                </div>
+
+                <table class="results">
+                    <thead>
+                        <tr><th></th><th>V<sub>A</sub> (V)</th><th>I<sub>3</sub> (A)</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>V1 alone</td><td id="va1"></td><td id="i31"></td></tr>
+                        <tr><td>V2 alone</td><td id="va2"></td><td id="i32"></td></tr>
+                        <tr class="sum"><td>Sum</td><td id="va-sum"></td><td id="i3-sum"></td></tr>
+                        <tr><td>Nodal check</td><td id="va-nodal"></td><td id="i3-nodal"></td></tr>
+                    </tbody>
+                </table>
+            </div>
         </section>
 
         <section id="thevenin">

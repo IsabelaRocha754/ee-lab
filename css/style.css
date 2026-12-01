@@ -1,0 +1,235 @@
+/* ===== Theme colors ===== */
+:root {
+  --bg: #f7f7f5;
+  --surface: #ffffff;
+  --text: #1d1d1f;
+  --muted: #5f6368;
+  --accent: #d97706;
+  --border: #e2e2e2;
+}
+
+[data-theme="dark"] {
+  --bg: #121417;
+  --surface: #1c1f24;
+  --text: #e8e8e8;
+  --muted: #9aa0a6;
+  --accent: #f59e0b;
+  --border: #2c3038;
+}
+
+/* ===== Base ===== */
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+}
+
+a { color: var(--accent); }
+
+main {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 2rem 1.25rem;
+}
+
+/* ===== Header ===== */
+.site-header {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  padding: 1rem 1.25rem;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface);
+}
+
+.logo {
+  font-weight: 700;
+  font-size: 1.2rem;
+  color: var(--text);
+  text-decoration: none;
+}
+
+.site-nav { display: flex; gap: 1rem; margin-right: auto; }
+.site-nav a { color: var(--muted); text-decoration: none; }
+.site-nav a:hover { color: var(--accent); }
+
+#theme-toggle {
+  background: none;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0.3rem 0.6rem;
+  cursor: pointer;
+  font-size: 1rem;
+}
+
+/* ===== Home sections ===== */
+.hero { margin-bottom: 2.5rem; }
+.hero p { color: var(--muted); max-width: 60ch; }
+
+.subject { margin-bottom: 2.5rem; }
+.subject h2 a { color: var(--text); text-decoration: none; }
+
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 1rem;
+}
+
+.card {
+  display: block;
+  padding: 1.1rem 1.25rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  color: var(--text);
+  text-decoration: none;
+  transition: border-color 0.15s, transform 0.15s;
+}
+
+.card:hover { border-color: var(--accent); transform: translateY(-2px); }
+.card h3 { margin: 0 0 0.35rem; }
+.card p { margin: 0; color: var(--muted); font-size: 0.95rem; }
+
+/* ===== Footer ===== */
+.site-footer {
+  text-align: center;
+  padding: 2rem 1rem;
+  color: var(--muted);
+  border-top: 1px solid var(--border);
+}
+
+/* ===== Widgets ===== */
+.widget {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 1.25rem;
+  margin: 1.5rem 0;
+}
+
+.controls {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 0.75rem 1.5rem;
+  margin-bottom: 1.25rem;
+}
+
+.controls label { display: flex; flex-direction: column; gap: 0.25rem; }
+.controls input[type="range"] { accent-color: var(--accent); }
+
+.results { border-collapse: collapse; width: 100%; }
+.results th, .results td {
+  padding: 0.4rem 0.75rem;
+  border-bottom: 1px solid var(--border);
+  text-align: right;
+}
+.results td:first-child, .results th:first-child { text-align: left; }
+.results .sum { font-weight: 700; color: var(--accent); }
+
+/* ===== Superposition animation ===== */
+.anim svg { display: block; width: 100%; height: auto; }
+
+.anim .wire {
+  stroke: var(--text);
+  stroke-width: 2;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.anim .flow {
+  stroke: var(--accent);
+  stroke-width: 5;
+  stroke-linecap: round;
+  stroke-dasharray: 0 16;   /* zero-length dashes + round caps = dots */
+  fill: none;
+  transition: opacity 0.3s;
+}
+
+.anim .source-body { fill: var(--surface); stroke: var(--text); stroke-width: 2; }
+.anim .source-sign { fill: var(--text); font-size: 16px; font-weight: 700; text-anchor: middle; }
+
+/* source on: show circle, hide short. source off: the opposite */
+.anim .source-group, .anim .short { transition: opacity 0.4s; }
+.anim .short { stroke: var(--accent); stroke-width: 3; opacity: 0; }
+.anim .off .source-group { opacity: 0; }
+.anim .off .short { opacity: 1; }
+
+.anim .node { fill: var(--text); }
+.anim .label { fill: var(--text); font-size: 14px; }
+.anim .label.muted { fill: var(--muted); }
+.anim .label.strong { font-size: 16px; font-weight: 700; fill: var(--accent); }
+.anim .label .sub { font-size: 10px; }
+
+.anim-caption { min-height: 3em; margin: 0.75rem 0; }
+
+.anim-controls { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.anim-controls button {
+  background: none;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0.35rem 0.8rem;
+  color: var(--text);
+  font: inherit;
+  cursor: pointer;
+}
+.anim-controls button.active { border-color: var(--accent); color: var(--accent); font-weight: 600; }
+.anim-play { margin-left: auto; }
+
+/* ===== Shared circuit (js/lib/circuit.js) ===== */
+.circuit { display: block; width: 100%; height: auto; }
+
+.circuit .stroke {
+  stroke: var(--text);
+  stroke-width: 2;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: stroke 0.2s, opacity 0.2s;
+}
+.circuit .body { fill: var(--surface); }
+.circuit .junction { fill: var(--text); }
+
+/* invisible wide line that catches clicks */
+.circuit .hit { stroke: transparent; stroke-width: 24; }
+.circuit .part { cursor: pointer; }
+.circuit .part:hover .stroke { stroke: var(--accent); }
+
+.circuit .part.selected .stroke { stroke: var(--accent); stroke-width: 3; }
+
+/* highlight: dim everything that is not highlighted */
+.circuit.has-highlight .wires,
+.circuit.has-highlight .part:not(.highlight) { opacity: 0.3; }
+.circuit .part.highlight .stroke { stroke: var(--accent); stroke-width: 3; }
+
+/* sources turned off */
+.circuit .short { display: none; stroke: var(--accent); stroke-width: 3; }
+.circuit .off .symbol { display: none; }
+.circuit .off .short { display: inline; }
+
+.circuit .label { fill: var(--muted); font-size: 14px; }
+.circuit .node-label { fill: var(--accent); font-size: 15px; font-weight: 700; }
+
+/* ===== Explorer extras ===== */
+.button-row { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.5rem; }
+.button-row button {
+  background: none;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0.35rem 0.8rem;
+  color: var(--text);
+  font: inherit;
+  cursor: pointer;
+}
+.button-row button.active { border-color: var(--accent); color: var(--accent); font-weight: 600; }
+
+.hint, .note { color: var(--muted); font-size: 0.9rem; }
+.results .current td { background: color-mix(in srgb, var(--accent) 12%, transparent); }
+
+.steps li[data-mode] { cursor: pointer; border-radius: 6px; padding: 0.15rem 0.4rem; }
+.steps li[data-mode]:hover { color: var(--accent); }
+.steps li.active { color: var(--accent); font-weight: 600; }
